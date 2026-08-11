@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Florida Colleges: Average GPA and SAT</title>
+<style>
+  :root{
+    --teal:#0F766E;
+    --teal-dark:#0B5C55;
+    --teal-tint:#E6F2F1;
+    --ink:#1F2A2E;
+    --muted:#5C6B70;
+    --line:#DDE5E5;
+    --bg:#F7FAFA;
+    --warn-bg:#FDF6E7;
+    --warn-line:#E0C888;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Calibri,"Segoe UI",Candara,Optima,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    font-size:16px;
+    line-height:1.5;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:32px 24px 56px}
+  header h1{
+    font-size:30px;margin:0 0 6px;color:var(--teal-dark);font-weight:700;letter-spacing:-.2px;
+  }
+  header p.sub{margin:0 0 22px;color:var(--muted);font-size:15px}
+
+  .note{
+    background:var(--warn-bg);
+    border:1px solid var(--warn-line);
+    border-left:4px solid #C9A227;
+    border-radius:6px;
+    padding:14px 16px;
+    font-size:14.5px;
+    margin-bottom:22px;
+  }
+  .note strong{color:#7A5C00}
+  .note ul{margin:8px 0 0;padding-left:20px}
+  .note li{margin:3px 0}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .btn{
+    font-family:inherit;font-size:14px;cursor:pointer;
+    background:#fff;border:1px solid var(--line);color:var(--muted);
+    padding:7px 14px;border-radius:999px;transition:.15s;
+  }
+  .btn:hover{border-color:var(--teal);color:var(--teal)}
+  .btn.active{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+  input[type=search]{
+    font-family:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--line);
+    border-radius:6px;min-width:220px;background:#fff;color:var(--ink);
+  }
+  input[type=search]:focus{outline:2px solid var(--teal-tint);border-color:var(--teal)}
+  .count{font-size:13.5px;color:var(--muted);margin-left:auto}
+
+  .tablecard{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:auto}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:1000px}
+  thead th{
+    background:var(--teal);color:#fff;text-align:left;padding:11px 12px;
+    font-weight:600;font-size:13.5px;position:sticky;top:0;cursor:pointer;
+    white-space:nowrap;user-select:none;
+  }
+  thead th:hover{background:var(--teal-dark)}
+  thead th .arrow{opacity:.45;font-size:11px;margin-left:4px}
+  thead th.sorted .arrow{opacity:1}
+  tbody td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+  tbody tr:nth-child(even){background:#FAFCFC}
+  tbody tr:hover{background:var(--teal-tint)}
+  .school{font-weight:600;color:var(--teal-dark)}
+  .school small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+  .pill{
+    display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;
+    background:var(--teal-tint);color:var(--teal-dark);font-weight:600;white-space:nowrap;
+  }
+  .pill.priv{background:#F0EAF7;color:#5B3E86}
+  .np{color:#98A5A8;font-style:italic}
+  .qual{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .num{white-space:nowrap}
+
+  h2.sec{font-size:19px;color:var(--teal-dark);margin:34px 0 10px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:6px;padding:14px 16px}
+  .card h3{margin:0 0 6px;font-size:15px;color:var(--teal-dark)}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+
+  footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  footer a{color:var(--teal);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .brand{font-weight:600;color:var(--teal-dark)}
+  @media (max-width:640px){.wrap{padding:20px 14px 40px}header h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Florida Colleges and Universities: GPA and SAT Profiles</h1>
+  <p class="sub">All 12 public universities plus 18 private institutions. Figures pulled from each school's Common Data Set, official class profile, or federal IPEDS reporting, current as of August 2026.</p>
+</header>
+
+<div class="note">
+  <strong>Read this before comparing numbers side by side.</strong>
+  <ul>
+    <li><b>GPA scales are not consistent.</b> UF, FAU, FAMU, Miami and Rollins report an <i>unweighted</i> 4.0 GPA. FSU, UCF, USF, FIU, UNF, FGCU and Florida Poly report a <i>weighted or recalculated</i> GPA that can exceed 4.0. A 3.9 at UF is stronger than a 4.18 at UCF.</li>
+    <li><b>Admitted is not the same as enrolled.</b> Admitted-student numbers run higher. UF's admitted SAT range is roughly 50 to 60 points above its enrolled range. The column notes which is which.</li>
+    <li><b>Test-optional distorts SAT ranges.</b> At several privates only 16 to 25 percent of enrollees submitted scores, so those ranges reflect a self-selected group of strong testers, not the class.</li>
+    <li><b>Most schools publish a range, not an average.</b> Where no true mean exists, the middle 50 percent is shown. Values marked "derived" were summed from separately reported EBRW and Math percentiles and are approximate.</li>
+  </ul>
+</div>
+
+<div class="controls">
+  <button class="btn active" data-filter="all">All schools</button>
+  <button class="btn" data-filter="public">Public (12)</button>
+  <button class="btn" data-filter="private">Private (18)</button>
+  <input type="search" id="q" placeholder="Filter by name...">
+  <span class="count" id="count"></span>
+</div>
+
+<div class="tablecard">
+<table id="tbl">
+  <thead>
+    <tr>
+      <th data-key="school" data-type="text">School <span class="arrow">&#9650;&#9660;</span></th>
+      <th data-key="type" data-type="text">Type <span class="arrow">&#9650;&#9660;</span></th>
+      <th data-key="gpa" data-type="num">Avg / mid-50% GPA <span class="arrow">&#9650;&#9660;</span></th>
+      <th data-key="sat" data-type="num">SAT <span class="arrow">&#9650;&#9660;</span></th>
+      <th data-key="act" data-type="num">ACT <span class="arrow">&#9650;&#9660;</span></th>
+      <th data-key="acc" data-type="num">Accept rate <span class="arrow">&#9650;&#9660;</span></th>
+      <th data-key="year" data-type="text">Class year <span class="arrow">&#9650;&#9660;</span></th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+</div>
+
+<h2 class="sec">Quick read</h2>
+<div class="cards">
+  <div class="card">
+    <h3>Most selective by SAT</h3>
+    <p>UF (1330 to 1490), FSU (1350 to 1430) and Miami (1350 to 1480) sit well clear of the rest of the state.</p>
+  </div>
+  <div class="card">
+    <h3>Lowest acceptance rates</h3>
+    <p>UF 20 percent, FAMU 21 percent, Miami 22 percent, FSU 22 percent. FAMU's low rate reflects a large applicant pool relative to class size, not a high test profile.</p>
+  </div>
+  <div class="card">
+    <h3>The typical weighted-GPA target</h3>
+    <p>For the big publics, a recalculated weighted GPA of roughly 4.1 to 4.3 puts a student in range at UCF, USF, FIU and UNF. UF and FSU want 4.3 and up.</p>
+  </div>
+  <div class="card">
+    <h3>Test-blind schools</h3>
+    <p>Saint Leo, Ave Maria, Barry and Southeastern do not consider SAT or ACT at all. Nova Southeastern is reinstating a test requirement starting Fall 2026.</p>
+  </div>
+</div>
+
+<footer>
+  <p><b>Sources:</b> institutional Common Data Sets (UF, UCF, FAU, FIU, FAMU, UNF, Jacksonville, Flagler, Palm Beach Atlantic, Florida Poly), official admissions and class-profile pages (FSU, USF, Miami, Rollins, Stetson, Florida Tech, Nova Southeastern, New College, FGCU, Eckerd), the Florida Board of Governors accountability plans, and NCES IPEDS College Navigator for Fall 2024 where no newer institutional figure was published.</p>
+  <p>Data reflects the most recent published entering class for each school, which ranges from Fall 2023 to Fall 2026 depending on what the institution has released. Verify against the school directly before relying on any single figure for an application decision.</p>
+  <p class="brand">Prepared by Santagata Consulting LLC</p>
+</footer>
+
+</div>
+
+<script>
+const DATA = [
+ // PUBLIC
+ {school:"University of Florida", city:"Gainesville", type:"public",
+  gpa:"3.90", gpaQ:"unweighted, enrolled &middot; admitted weighted 4.5 to 4.7", gpaS:3.90,
+  sat:"1330 to 1490", satQ:"enrolled, median 1410 &middot; admitted 1380 to 1510", satS:1410,
+  act:"29 to 33", actS:31, acc:"20.3%", accS:20.3, year:"Fall 2025"},
+ {school:"Florida State University", city:"Tallahassee", type:"public",
+  gpa:"4.20 to 4.50", gpaQ:"weighted recalculated &middot; avg 4.26 (Fall 2024)", gpaS:4.35,
+  sat:"1350 to 1430", satQ:"avg 1380 per Board of Governors", satS:1390,
+  act:"30 to 33", actS:31.5, acc:"22.2%", accS:22.2, year:"Fall 2025"},
+ {school:"University of Central Florida", city:"Orlando", type:"public",
+  gpa:"4.18", gpaQ:"weighted average, enrolled", gpaS:4.18,
+  sat:"1220 to 1350", satQ:"enrolled, median 1280", satS:1280,
+  act:"25 to 30", actS:27.5, acc:"42.8%", accS:42.8, year:"Fall 2025"},
+ {school:"University of South Florida", city:"Tampa", type:"public",
+  gpa:"4.13 to 4.58", gpaQ:"USF-recalculated weighted, admitted", gpaS:4.36,
+  sat:"1290 to 1420", satQ:"admitted &middot; avg 1301 enrolled (Fall 2024)", satS:1355,
+  act:"28 to 32", actS:30, acc:"43%", accS:43, year:"Fall 2026 admits"},
+ {school:"Florida International University", city:"Miami", type:"public",
+  gpa:"4.10", gpaQ:"weighted average, enrolled &middot; 4.28 for Class of 2029", gpaS:4.10,
+  sat:"1070 to 1250", satQ:"enrolled &middot; school reports avg 1300 for Fall 2025 class", satS:1160,
+  act:"21 to 27", actS:24, acc:"54.7%", accS:54.7, year:"Fall 2024"},
+ {school:"Florida Atlantic University", city:"Boca Raton", type:"public",
+  gpa:"3.87", gpaQ:"unweighted average, enrolled", gpaS:3.87,
+  sat:"1050 to 1220", satQ:"enrolled, median 1120", satS:1120,
+  act:"21 to 26", actS:23.5, acc:"58.2%", accS:58.2, year:"Fall 2025"},
+ {school:"University of North Florida", city:"Jacksonville", type:"public",
+  gpa:"4.10", gpaQ:"weighted average, enrolled", gpaS:4.10,
+  sat:"1070 to 1260", satQ:"enrolled, median 1180 &middot; school cites avg 1142", satS:1180,
+  act:"19 to 25", actS:22, acc:"53.2%", accS:53.2, year:"Fall 2024"},
+ {school:"Florida Gulf Coast University", city:"Fort Myers", type:"public",
+  gpa:"4.16", gpaQ:"weighted average, school-published", gpaS:4.16,
+  sat:"1140 avg", satQ:"school-published average &middot; mid-50% approx 1040 to 1200 (derived)", satS:1140,
+  act:"20 to 25", actS:23, acc:"63%", accS:63, year:"Fall 2024"},
+ {school:"Florida A&amp;M University", city:"Tallahassee", type:"public",
+  gpa:"3.75", gpaQ:"unweighted average, enrolled", gpaS:3.75,
+  sat:"1050 to 1170", satQ:"enrolled", satS:1110,
+  act:"20 to 24", actS:22, acc:"20.6%", accS:20.6, year:"Fall 2024"},
+ {school:"University of West Florida", city:"Pensacola", type:"public",
+  gpa:"3.58 to 4.22", gpaQ:"admitted mid-50% per Board of Governors", gpaS:3.90,
+  sat:"1020 to 1230", satQ:"admitted mid-50%", satS:1125,
+  act:"20 to 27", actS:23.5, acc:"58%", accS:58, year:"Fall 2025 admits"},
+ {school:"New College of Florida", city:"Sarasota", type:"public",
+  gpa:"3.70 to 4.40", gpaQ:"admitted mid-50%, scale not specified", gpaS:4.05,
+  sat:"1100 to 1320", satQ:"admitted &middot; enrolled avg 1153 (Fall 2024)", satS:1210,
+  act:"22 to 29", actS:25.5, acc:"73%", accS:73, year:"Fall 2026 admits"},
+ {school:"Florida Polytechnic University", city:"Lakeland", type:"public",
+  gpa:"4.20", gpaQ:"weighted average, enrolled (most recent CDS is 2023-24)", gpaS:4.20,
+  sat:"1150 to 1250", satQ:"enrolled &middot; Fall 2024 IPEDS implies approx 1170 to 1340", satS:1200,
+  act:"25 to 31", actS:28, acc:"52.7%", accS:52.7, year:"Fall 2023"},
+
+ // PRIVATE
+ {school:"University of Miami", city:"Coral Gables", type:"private",
+  gpa:"3.81", gpaQ:"unweighted average, admitted", gpaS:3.81,
+  sat:"1350 to 1480", satQ:"admitted superscore, test-optional", satS:1415,
+  act:"28 to 33", actS:30.5, acc:"22%", accS:22, year:"Fall 2026 admits"},
+ {school:"Rollins College", city:"Winter Park", type:"private",
+  gpa:"3.53", gpaQ:"unweighted core-course average, enrolled", gpaS:3.53,
+  sat:"1260 avg", satQ:"true average &middot; 26% of enrollees submitted SAT", satS:1260,
+  act:"25 to 30", actS:27.5, acc:"48%", accS:48, year:"Fall 2024"},
+ {school:"Stetson University", city:"DeLand", type:"private",
+  gpa:"3.90", gpaQ:"unweighted, from a Fall 2023-era profile", gpaS:3.90,
+  sat:"1030 to 1240", satQ:"Fall 2023 profile &middot; only 19% submitted SAT in Fall 2024", satS:1135,
+  act:"21 to 28", actS:24.5, acc:"72%", accS:72, year:"Fall 2024"},
+ {school:"Embry-Riddle Aeronautical Univ.", city:"Daytona Beach", type:"private",
+  gpa:null, gpaQ:"school declines to report; uses non-4.0 weighted scale", gpaS:null,
+  sat:"1160 to 1360", satQ:"derived from section percentiles", satS:1260,
+  act:"24 to 30", actS:27, acc:"65%", accS:65, year:"Fall 2024"},
+ {school:"Florida Institute of Technology", city:"Melbourne", type:"private",
+  gpa:"3.72", gpaQ:"average, weighting not specified", gpaS:3.72,
+  sat:"1150 to 1330", satQ:"school Quick Facts", satS:1240,
+  act:"24 to 30", actS:27, acc:"58%", accS:58, year:"Fall 2024"},
+ {school:"Nova Southeastern University", city:"Fort Lauderdale", type:"private",
+  gpa:null, gpaQ:"reports only \"A- to B+ weighted\", no numeric GPA", gpaS:null,
+  sat:"1100 to 1340", satQ:"superscore &middot; test requirement returns Fall 2026", satS:1220,
+  act:"23 to 30", actS:26.5, acc:"73%", accS:73, year:"Fall 2024"},
+ {school:"University of Tampa", city:"Tampa", type:"private",
+  gpa:null, gpaQ:"not published", gpaS:null,
+  sat:null, satQ:"not published; scores not considered", satS:null,
+  act:null, actS:null, acc:"40%", accS:40, year:"Fall 2024"},
+ {school:"Jacksonville University", city:"Jacksonville", type:"private",
+  gpa:"3.73", gpaQ:"4.0 scale, enrolled", gpaS:3.73,
+  sat:"1130 to 1280", satQ:"enrolled, median 1200 &middot; 24% submitted", satS:1200,
+  act:"22 to 27", actS:24.5, acc:"57%", accS:57, year:"Fall 2024"},
+ {school:"Eckerd College", city:"St. Petersburg", type:"private",
+  gpa:"3.60", gpaQ:"school-published, year and weighting unspecified", gpaS:3.60,
+  sat:"1100 to 1300", satQ:"school-published mid-50%", satS:1200,
+  act:"23 to 28", actS:25.5, acc:"76%", accS:76, year:"Fall 2024"},
+ {school:"Florida Southern College", city:"Lakeland", type:"private",
+  gpa:null, gpaQ:"not published", gpaS:null,
+  sat:"1150 to 1330", satQ:"derived &middot; only 22% submitted", satS:1220,
+  act:"25 to 30", actS:27, acc:"64%", accS:64, year:"Fall 2024"},
+ {school:"Flagler College", city:"St. Augustine", type:"private",
+  gpa:"3.70", gpaQ:"4.0 scale, Fall 2023 Common Data Set", gpaS:3.70,
+  sat:"960 to 1190", satQ:"derived &middot; only 35% submitted", satS:1075,
+  act:"19 to 25", actS:22, acc:"81%", accS:81, year:"Fall 2024"},
+ {school:"Lynn University", city:"Boca Raton", type:"private",
+  gpa:null, gpaQ:"not published", gpaS:null,
+  sat:"1040 to 1200", satQ:"derived &middot; only 16% submitted", satS:1130,
+  act:"21 to 26", actS:23.5, acc:"73%", accS:73, year:"Fall 2024"},
+ {school:"Palm Beach Atlantic University", city:"West Palm Beach", type:"private",
+  gpa:null, gpaQ:"not published", gpaS:null,
+  sat:"950 to 1220", satQ:"derived &middot; only 25% submitted", satS:1085,
+  act:"18 to 26", actS:22, acc:"82%", accS:82, year:"Fall 2024"},
+ {school:"Bethune-Cookman University", city:"Daytona Beach", type:"private",
+  gpa:null, gpaQ:"not published &middot; stated minimum is 2.8", gpaS:null,
+  sat:"830 to 990", satQ:"derived, median approx 880", satS:880,
+  act:null, actS:null, acc:"88%", accS:88, year:"Fall 2024"},
+ {school:"Saint Leo University", city:"Saint Leo", type:"private",
+  gpa:null, gpaQ:"not published", gpaS:null,
+  sat:null, satQ:"test blind, scores not considered", satS:null,
+  act:null, actS:null, acc:"78%", accS:78, year:"Fall 2024"},
+ {school:"Barry University", city:"Miami Shores", type:"private",
+  gpa:null, gpaQ:"not published", gpaS:null,
+  sat:null, satQ:"test blind, scores not considered", satS:null,
+  act:null, actS:null, acc:"77%", accS:77, year:"Fall 2024"},
+ {school:"Ave Maria University", city:"Ave Maria", type:"private",
+  gpa:null, gpaQ:"not published", gpaS:null,
+  sat:null, satQ:"test blind, scores not considered", satS:null,
+  act:null, actS:null, acc:"41%", accS:41, year:"Fall 2024"},
+ {school:"Southeastern University", city:"Lakeland", type:"private",
+  gpa:null, gpaQ:"not published", gpaS:null,
+  sat:null, satQ:"test optional, no percentile data published", satS:null,
+  act:null, actS:null, acc:"53%", accS:53, year:"Fall 2024"}
+];
+
+const tbody = document.querySelector("#tbl tbody");
+let filter = "all", query = "", sortKey = null, sortDir = 1;
+
+function cell(val, qual){
+  const main = val === null
+    ? '<span class="np">not published</span>'
+    : '<span class="num">'+val+'</span>';
+  return main + (qual ? '<span class="qual">'+qual+'</span>' : '');
+}
+
+function render(){
+  let rows = DATA.filter(d =>
+    (filter === "all" || d.type === filter) &&
+    (query === "" || (d.school+" "+d.city).toLowerCase().includes(query))
+  );
+  if(sortKey){
+    const map = {school:"school", type:"type", gpa:"gpaS", sat:"satS", act:"actS", acc:"accS", year:"year"};
+    const k = map[sortKey];
+    rows = rows.slice().sort((a,b)=>{
+      let x=a[k], y=b[k];
+      if(x===null||x===undefined) return 1;
+      if(y===null||y===undefined) return -1;
+      if(typeof x === "string") return x.localeCompare(y)*sortDir;
+      return (x-y)*sortDir;
+    });
+  }
+  tbody.innerHTML = rows.map(d => `
+    <tr>
+      <td class="school">${d.school}<small>${d.city}</small></td>
+      <td><span class="pill ${d.type==='private'?'priv':''}">${d.type==='public'?'Public':'Private'}</span></td>
+      <td>${cell(d.gpa, d.gpaQ)}</td>
+      <td>${cell(d.sat, d.satQ)}</td>
+      <td>${cell(d.act, null)}</td>
+      <td>${cell(d.acc, null)}</td>
+      <td>${d.year}</td>
+    </tr>`).join("");
+  document.getElementById("count").textContent = rows.length + " schools shown";
+}
+
+document.querySelectorAll(".btn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".btn").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  filter = b.dataset.filter;
+  render();
+}));
+
+document.getElementById("q").addEventListener("input", e => {
+  query = e.target.value.toLowerCase().trim();
+  render();
+});
+
+document.querySelectorAll("thead th").forEach(th => th.addEventListener("click", () => {
+  const k = th.dataset.key;
+  if(sortKey === k){ sortDir *= -1; } else { sortKey = k; sortDir = (th.dataset.type === "num") ? -1 : 1; }
+  document.querySelectorAll("thead th").forEach(x=>x.classList.remove("sorted"));
+  th.classList.add("sorted");
+  render();
+}));
+
+render();
+</script>
+</body>
+</html>
